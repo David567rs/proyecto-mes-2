@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Predictor de llegada NYC Flights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  </head>
+  <body>
+    <header class="control-header">
+      <div>
+        <p class="eyebrow">NYC Flights 2013</p>
+        <h1>Predictor de retraso de llegada</h1>
+      </div>
+
+      <div class="score-stack">
+        <div>
+          <span>R2 test</span>
+          <strong>{{ model_r2 }}</strong>
+        </div>
+        <div>
+          <span>R2 CV</span>
+          <strong>{{ cv_r2 }}</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="ops-layout">
+      <section class="arrival-board" aria-live="polite">
+        <div class="board-topline">
+          <span>ARR DELAY AJUSTADO</span>
+          <span>{% if prediction %}{{ prediction.route }}{% else %}NYC -> ---{% endif %}</span>
+        </div>
+
+        <strong class="main-reading">
+          {% if prediction %}{{ prediction.formatted }}{% else %}--.-- min{% endif %}
+        </strong>
+
+        <div class="status-band">
+          <span>{% if prediction %}{{ prediction.status }}{% else %}Esperando datos{% endif %}</span>
+          <span>{% if prediction %}{{ prediction.carrier }}{% else %}Carrier --{% endif %}</span>
+        </div>
+
+        <dl class="range-grid">
+          <div>
+            <dt>Rango bajo</dt>
+            <dd>{% if prediction %}{{ prediction.range_low }}{% else %}--{% endif %}</dd>
+          </div>
+          <div>
+            <dt>Rango alto</dt>
+            <dd>{% if prediction %}{{ prediction.range_high }}{% else %}--{% endif %}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <form class="flight-form" method="post" novalidate>
+        {% for group in field_groups %}
+          <fieldset>
+            <legend>{{ group.title }}</legend>
+
+            <div class="field-grid">
+              {% for field in group.fields %}
+                <div class="field-line">
+                  <label for="{{ field.name }}">{{ field.label }}</label>
+
+                  {% if field.type == "choice" %}
+                    <select id="{{ field.name }}" name="{{ field.name }}">
+                      {% for option in field.options %}
+                        <option value="{{ option }}" {% if form_values[field.name] == option %}selected{% endif %}>
+                          {{ option }}
+                        </option>
+                      {% endfor %}
+                    </select>
+                  {% else %}
+                    <div class="input-shell">
+                      <input
+                        type="number"
+                        id="{{ field.name }}"
+                        name="{{ field.name }}"
+                        min="{{ field.min }}"
+                        max="{{ field.max }}"
+                        step="{{ field.step }}"
+                        value="{{ form_values[field.name] }}"
+                      >
+                      {% if field.suffix %}
+                        <span>{{ field.suffix }}</span>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+
+                  {% if errors.get(field.name) %}
+                    <p class="field-error">{{ errors[field.name] }}</p>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          </fieldset>
+        {% endfor %}
+
+        <button type="submit">Calcular llegada</button>
+      </form>
+    </main>
+  </body>
+</html>

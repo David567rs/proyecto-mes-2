@@ -1,0 +1,264 @@
+:root {
+  --paper: #f5f1e8;
+  --ink: #252525;
+  --muted: #68645d;
+  --line: #d8d0c0;
+  --amber: #e8a11a;
+  --teal: #007c79;
+  --coral: #cf4d40;
+  --green: #507a4d;
+  --panel: #fffaf0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, rgba(37, 37, 37, 0.04) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(37, 37, 37, 0.035) 1px, transparent 1px),
+    var(--paper);
+  background-size: 32px 32px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.control-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px clamp(18px, 4vw, 56px);
+  border-bottom: 3px solid var(--ink);
+  background: var(--panel);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--teal);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 3.25rem);
+  line-height: 1;
+}
+
+.score-stack {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(96px, 1fr));
+  gap: 10px;
+  min-width: 220px;
+}
+
+.score-stack div {
+  border: 2px solid var(--ink);
+  background: #ffffff;
+  padding: 10px 12px;
+}
+
+.score-stack span,
+.board-topline,
+.status-band,
+.range-grid dt,
+label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.score-stack strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.25rem;
+}
+
+.ops-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1.1fr);
+  gap: clamp(18px, 3vw, 34px);
+  padding: clamp(18px, 4vw, 56px);
+}
+
+.arrival-board {
+  align-self: start;
+  border: 3px solid var(--ink);
+  background: #1f1f1f;
+  color: #fff7df;
+  box-shadow: 10px 10px 0 var(--amber);
+}
+
+.board-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border-bottom: 2px solid #494949;
+  color: var(--amber);
+}
+
+.main-reading {
+  display: block;
+  padding: 32px 18px 26px;
+  font-family: "Courier New", monospace;
+  font-size: clamp(2.4rem, 8vw, 5.6rem);
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.status-band {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.range-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  border-top: 2px solid #494949;
+}
+
+.range-grid div {
+  padding: 16px 18px;
+}
+
+.range-grid div + div {
+  border-left: 2px solid #494949;
+}
+
+.range-grid dt {
+  margin-bottom: 6px;
+  color: #c9c0aa;
+}
+
+.range-grid dd {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.flight-form {
+  display: grid;
+  gap: 18px;
+}
+
+fieldset {
+  margin: 0;
+  padding: 18px;
+  border: 3px solid var(--ink);
+  background: rgba(255, 250, 240, 0.92);
+}
+
+legend {
+  padding: 0 8px;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field-line {
+  min-width: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 46px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+}
+
+input {
+  padding: 10px 46px 10px 12px;
+}
+
+select {
+  padding: 10px 12px;
+}
+
+.input-shell {
+  position: relative;
+}
+
+.input-shell span {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  color: var(--teal);
+  font-size: 0.82rem;
+  font-weight: 900;
+  transform: translateY(-50%);
+}
+
+.field-error {
+  margin: 8px 0 0;
+  color: var(--coral);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+button {
+  justify-self: start;
+  min-height: 52px;
+  border: 3px solid var(--ink);
+  background: var(--coral);
+  color: #ffffff;
+  padding: 0 22px;
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+button:hover {
+  background: var(--green);
+}
+
+@media (max-width: 860px) {
+  .control-header,
+  .ops-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .control-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .field-grid,
+  .range-grid,
+  .score-stack {
+    grid-template-columns: 1fr;
+  }
+
+  .range-grid div + div {
+    border-top: 2px solid #494949;
+    border-left: 0;
+  }
+}
